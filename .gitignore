@@ -18,6 +18,13 @@ out/
 .cache/
 *.tsbuildinfo
 
+# Client build
+client/dist/
+client/.vite/
+
+# Server build
+server/dist/
+
 # Coverage reports
 coverage/
 coverage/
@@ -78,3 +85,14 @@ Desktop.ini
 .yarn/build-state.yml
 .yarn/install-state.gz
 .pnpm-store/
+
+# Testing
+*.test.js
+*.spec.js
+__tests__/
+__mocks__/
+
+# Misc
+*.pem
+.vercel
+.netlify
