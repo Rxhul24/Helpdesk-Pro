@@ -4,9 +4,7 @@ const corsMiddleware = require('./middleware/cors')
 const errorHandler = require('./middleware/errorHandler')
 const notFound = require('./middleware/notFound')
 const healthRoutes = require('./routes/health')
-const { config, validateEnv } = require('./config/env')
-
-validateEnv()
+const { config } = require('./config/env')
 
 const app = express()
 

@@ -1,3 +1,5 @@
+const { config } = require('../config/env')
+
 function errorHandler(err, req, res, next) {
   console.error('❌ Error:', {
     message: err.message,
@@ -50,8 +52,8 @@ function errorHandler(err, req, res, next) {
 
   res.status(statusCode).json({
     success: false,
-    error: process.env.NODE_ENV === 'production' ? 'Internal Server Error' : message,
-    ...(process.env.NODE_ENV !== 'production' && { stack: err.stack }),
+    error: config.nodeEnv === 'production' ? 'Internal Server Error' : message,
+    ...(config.nodeEnv !== 'production' && { stack: err.stack }),
   })
 }
 

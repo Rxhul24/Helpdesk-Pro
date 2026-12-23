@@ -1,10 +1,17 @@
 const app = require('./app')
 const database = require('./config/database')
-const { config } = require('./config/env')
+const { config, validateEnv } = require('./config/env')
 
 let server = null
 
 async function start() {
+  // Explicit environment validation at startup
+  const validation = validateEnv()
+  if (!validation.valid) {
+    console.error('❌ Environment validation failed. Server will not start.')
+    process.exit(1)
+  }
+
   try {
     await database.connect()
 

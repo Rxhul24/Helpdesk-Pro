@@ -1,4 +1,5 @@
 const mongoose = require('mongoose')
+const { config } = require('./env')
 
 class Database {
   constructor() {
@@ -7,7 +8,7 @@ class Database {
   }
 
   async connect() {
-    const uri = process.env.MONGODB_URI
+    const uri = config.mongodb.uri
 
     if (!uri) {
       console.warn('⚠️  MONGODB_URI not set. Database connection skipped.')
@@ -22,7 +23,9 @@ class Database {
         maxPoolSize: 10,
         serverSelectionTimeoutMS: 5000,
         socketTimeoutMS: 45000,
-        family: 4,
+        runtimeAdapters: {
+          os: require('os')
+        }
       })
 
       this.isConnected = true
