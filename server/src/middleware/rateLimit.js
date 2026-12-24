@@ -1,4 +1,4 @@
-const rateLimit = require('express-rate-limit');
+const { rateLimit, ipKeyGenerator } = require('express-rate-limit');
 const { config } = require('../../config/env');
 
 const authRateLimit = rateLimit({
@@ -12,7 +12,7 @@ const authRateLimit = rateLimit({
   standardHeaders: true,
   legacyHeaders: false,
   keyGenerator: (req) => {
-    const ip = req.ip || req.connection?.remoteAddress || 'unknown';
+    const ip = ipKeyGenerator(req.ip);
     const email = req.body?.email || '';
     return `auth:${ip}:${email}`;
   },
@@ -30,7 +30,7 @@ const loginRateLimit = rateLimit({
   standardHeaders: true,
   legacyHeaders: false,
   keyGenerator: (req) => {
-    const ip = req.ip || req.connection?.remoteAddress || 'unknown';
+    const ip = ipKeyGenerator(req.ip);
     const email = req.body?.email || '';
     return `login:${ip}:${email}`;
   },
@@ -48,7 +48,7 @@ const registerRateLimit = rateLimit({
   standardHeaders: true,
   legacyHeaders: false,
   keyGenerator: (req) => {
-    const ip = req.ip || req.connection?.remoteAddress || 'unknown';
+    const ip = ipKeyGenerator(req.ip);
     return `register:${ip}`;
   },
   skip: (req) => config.nodeEnv === 'test',
@@ -65,7 +65,7 @@ const passwordChangeRateLimit = rateLimit({
   standardHeaders: true,
   legacyHeaders: false,
   keyGenerator: (req) => {
-    const ip = req.ip || req.connection?.remoteAddress || 'unknown';
+    const ip = ipKeyGenerator(req.ip);
     const userId = req.user?._id?.toString() || 'unknown';
     return `password:${ip}:${userId}`;
   },

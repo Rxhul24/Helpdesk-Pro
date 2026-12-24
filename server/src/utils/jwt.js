@@ -18,7 +18,6 @@ function generateRefreshToken(payload) {
     expiresIn: REFRESH_TOKEN_TTL,
     issuer: 'helpdesk-pro',
     audience: 'helpdesk-pro-client',
-    jwtid: crypto.randomUUID(),
   });
 }
 

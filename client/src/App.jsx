@@ -108,7 +108,7 @@ function App() {
         />
 
         <Route
-          path="/admin/users*"
+          path="/admin/users"
           element={
             <ProtectedRoute allowedRoles={['organization_admin']}>
               <Layout>
